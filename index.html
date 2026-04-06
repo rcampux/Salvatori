@@ -1183,6 +1183,465 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
+    /* ── SPA PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── PAGE HERO (subpages) ── */
+    .page-hero {
+      background: var(--primary);
+      padding: 52px 24px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&q=60&auto=format&fit=crop') center/cover;
+      opacity: 0.13;
+    }
+    .page-hero-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+    .page-hero-eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      color: #fff;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+    .page-hero h1 em { font-style: italic; color: #f5c8a8; }
+    .page-hero p { color: rgba(255,255,255,0.82); font-size: 1rem; line-height: 1.7; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+    .breadcrumb a { color: var(--primary); cursor: pointer; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { color: var(--text-light); }
+
+    /* ── SIDEBAR FILTER LAYOUT ── */
+    .shop-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .shop-sidebar { position: sticky; top: 100px; }
+    .sidebar-block {
+      background: #faf8f6;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .sidebar-block-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-options { display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background .15s;
+    }
+    .sidebar-option:hover { background: var(--secondary-cream); }
+    .sidebar-option input[type=checkbox] { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+    .sidebar-option-count { margin-left: auto; font-size: 0.72rem; color: var(--text-light); }
+    .price-range-wrap { padding: 4px 0; }
+    .price-range-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-mid); margin-top: 10px; }
+    input[type=range] { width: 100%; accent-color: var(--primary); }
+    .btn-apply-filter {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background .18s;
+    }
+    .btn-apply-filter:hover { background: var(--primary-dark); }
+
+    /* ── SHOP MAIN ── */
+    .shop-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .shop-count { font-size: 0.85rem; color: var(--text-mid); }
+    .shop-count strong { color: var(--text-dark); }
+    .shop-sort { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--text-mid); }
+    .shop-sort select {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.84rem;
+      color: var(--text-dark);
+      background: var(--white);
+      cursor: pointer;
+      outline: none;
+    }
+    .shop-sort select:focus { border-color: var(--primary); }
+
+    /* ── KITS PAGE ── */
+    .kits-hero-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    .kit-feature-card {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+      cursor: pointer;
+      transition: transform .28s;
+    }
+    .kit-feature-card:first-child { grid-column: span 2; min-height: 420px; }
+    .kit-feature-card:hover { transform: scale(1.013); }
+    .kit-feature-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .kit-feature-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.12) 65%);
+    }
+    .kit-feature-body { position: relative; z-index: 2; padding: 28px; color: #fff; }
+    .kit-feature-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .kit-feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 6px;
+    }
+    .kit-feature-card:first-child .kit-feature-title { font-size: 2rem; }
+    .kit-feature-price { font-size: 1.1rem; font-weight: 700; color: #f5c8a8; margin-bottom: 14px; }
+    .btn-kit-add {
+      background: var(--white);
+      color: var(--primary);
+      border: none;
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s, color .18s;
+      letter-spacing: 0.04em;
+    }
+    .btn-kit-add:hover { background: var(--primary); color: #fff; }
+    .kit-builder-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, #3d0a0c 100%);
+      padding: 60px 24px;
+      text-align: center;
+      color: #fff;
+    }
+    .kit-builder-cta h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 14px; }
+    .kit-builder-cta p { color: rgba(255,255,255,0.8); font-size: 1rem; max-width: 560px; margin: 0 auto 28px; line-height: 1.7; }
+    .kit-steps { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 36px; }
+    .kit-step { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 160px; }
+    .kit-step-num {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: #f5c8a8;
+    }
+    .kit-step p { font-size: 0.84rem; color: rgba(255,255,255,0.8); text-align: center; line-height: 1.5; }
+
+    /* ── APRENDA / BLOG PAGE ── */
+    .blog-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .blog-featured {
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .24s;
+      background: #faf8f6;
+      border: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .blog-featured:hover { transform: translateY(-4px); }
+    .blog-featured-img { width: 100%; height: 320px; object-fit: cover; }
+    .blog-featured-body { padding: 28px; }
+    .blog-tag {
+      display: inline-block;
+      background: var(--secondary-cream);
+      color: var(--primary);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .blog-featured-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .blog-featured-excerpt { font-size: 0.9rem; color: var(--text-mid); line-height: 1.72; margin-bottom: 18px; }
+    .blog-meta { display: flex; align-items: center; gap: 14px; font-size: 0.76rem; color: var(--text-light); }
+    .blog-meta-dot { width: 4px; height: 4px; background: var(--border); border-radius: 50%; }
+    .btn-read-more {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 700; color: var(--primary); letter-spacing: 0.04em;
+      margin-top: 16px; background: none; border: none; cursor: pointer; padding: 0;
+      font-family: 'Jost', sans-serif;
+    }
+    .btn-read-more:hover { text-decoration: underline; }
+    .blog-list { display: flex; flex-direction: column; gap: 20px; }
+    .blog-card {
+      display: flex; gap: 16px;
+      padding: 18px; background: #faf8f6;
+      border-radius: 14px; border: 1px solid var(--border);
+      cursor: pointer; transition: border-color .18s, box-shadow .18s;
+    }
+    .blog-card:hover { border-color: var(--primary); box-shadow: 0 4px 18px rgba(122,22,24,0.1); }
+    .blog-card-img { width: 90px; height: 90px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .blog-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.98rem; font-weight: 600; color: var(--text-dark); line-height: 1.35; margin-bottom: 6px;
+    }
+    .blog-card-excerpt { font-size: 0.8rem; color: var(--text-mid); line-height: 1.58; margin-bottom: 8px; }
+    .blog-card-meta { font-size: 0.72rem; color: var(--text-light); }
+    .blog-sidebar-block {
+      background: #faf8f6; border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin-bottom: 22px;
+    }
+    .blog-sidebar-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .topic-tag {
+      display: inline-block; padding: 6px 14px;
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 20px;
+      font-size: 0.78rem; color: var(--text-dark); cursor: pointer; margin: 4px; transition: all .15s;
+    }
+    .topic-tag:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .newsletter-form { display: flex; flex-direction: column; gap: 10px; }
+    .newsletter-form input {
+      padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: 'Jost', sans-serif; font-size: 0.84rem; outline: none; transition: border-color .18s;
+    }
+    .newsletter-form input:focus { border-color: var(--primary); }
+    .newsletter-form button {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 10px;
+      font-family: 'Jost', sans-serif; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: background .18s;
+    }
+    .newsletter-form button:hover { background: var(--primary-dark); }
+
+    /* ── WINE BAR PAGE ── */
+    .winebar-page-hero {
+      position: relative; min-height: 480px; display: flex; align-items: center; overflow: hidden;
+    }
+    .winebar-page-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .winebar-page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(122,22,24,0.94) 0%, rgba(122,22,24,0.6) 55%, rgba(0,0,0,0.2) 100%);
+    }
+    .winebar-page-hero-content {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto; padding: 80px 24px; color: #fff; width: 100%;
+    }
+    .winebar-page-hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 16px;
+    }
+    .winebar-page-hero-content h1 em { font-style: italic; color: #f5c8a8; }
+    .winebar-page-hero-content p { color: rgba(255,255,255,0.84); font-size: 1.05rem; line-height: 1.72; max-width: 540px; margin-bottom: 30px; }
+    .winebar-stats { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 36px; }
+    .winebar-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700; color: #f5c8a8; line-height: 1;
+    }
+    .winebar-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.7); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+
+    /* Cardápio */
+    .menu-section { max-width: 1280px; margin: 0 auto; padding: 60px 24px; }
+    .menu-tabs {
+      display: flex; gap: 4px;
+      background: #f5f0ed; border-radius: 12px; padding: 4px;
+      width: fit-content; margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .menu-tab {
+      padding: 9px 22px; border-radius: 9px; border: none; background: none;
+      font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 500;
+      color: var(--text-mid); cursor: pointer; transition: all .18s;
+    }
+    .menu-tab.active { background: var(--white); color: var(--primary); font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 18px 20px; background: #faf8f6; border-radius: 14px; border: 1px solid var(--border); gap: 16px;
+    }
+    .menu-item-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; }
+    .menu-item-desc { font-size: 0.8rem; color: var(--text-mid); line-height: 1.55; }
+    .menu-item-tags { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .menu-item-tag {
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 6px; background: var(--secondary-cream); color: var(--primary);
+    }
+    .menu-item-price { font-family: 'Jost', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .menu-item-volume { font-size: 0.72rem; color: var(--text-light); }
+
+    /* Eventos */
+    .events-grid {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px 60px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px;
+    }
+    .event-card {
+      border-radius: 16px; overflow: hidden; background: var(--white);
+      border: 1px solid var(--border); box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      transition: transform .22s, box-shadow .22s; cursor: pointer;
+    }
+    .event-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(122,22,24,0.13); }
+    .event-card-img { width: 100%; height: 190px; object-fit: cover; }
+    .event-card-body { padding: 20px; }
+    .event-date { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; }
+    .event-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; line-height: 1.3; }
+    .event-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 16px; }
+    .event-footer { display: flex; align-items: center; justify-content: space-between; }
+    .event-price { font-weight: 700; color: var(--primary); font-size: 1rem; }
+    .event-price small { display: block; font-size: 0.68rem; color: var(--text-light); font-weight: 400; }
+    .btn-event {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 8px 18px;
+      font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: background .18s;
+    }
+    .btn-event:hover { background: var(--primary-dark); }
+
+    /* ── OFERTAS PAGE ── */
+    .offers-countdown { background: #111; color: #fff; padding: 18px 24px; text-align: center; }
+    .countdown-inner { display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .countdown-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); letter-spacing: 0.06em; }
+    .countdown-timer { display: flex; gap: 8px; }
+    .countdown-unit { display: flex; flex-direction: column; align-items: center; }
+    .countdown-num {
+      background: var(--primary); color: #fff;
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700;
+      width: 52px; height: 52px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    }
+    .countdown-unit-label { font-size: 0.62rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+    .countdown-sep { font-size: 1.6rem; font-weight: 700; color: var(--primary); align-self: flex-start; padding-top: 8px; }
+    .offers-banners {
+      max-width: 1280px; margin: 0 auto; padding: 40px 24px 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .offer-banner-card {
+      border-radius: 18px; overflow: hidden; position: relative;
+      min-height: 220px; display: flex; align-items: flex-end; cursor: pointer;
+    }
+    .offer-banner-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .offer-banner-body { position: relative; z-index: 2; padding: 24px; color: #fff; }
+    .offer-banner-pct { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: #f5c8a8; line-height: 1; }
+    .offer-banner-title { font-size: 1rem; font-weight: 600; margin-top: 6px; }
+    .offer-banner-sub { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-top: 3px; }
+    .flash-deals-section { max-width: 1280px; margin: 0 auto; padding: 40px 24px 56px; }
+    .flash-deals-title {
+      display: flex; align-items: center; gap: 14px;
+      font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--text-dark); margin-bottom: 28px;
+    }
+    .flash-badge {
+      background: var(--primary); color: #fff;
+      font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 8px; animation: pulse-badge 2s infinite;
+    }
+    @keyframes pulse-badge { 0%,100%{ opacity:1 } 50%{ opacity:.6 } }
+
+    /* ── RESPONSIVE PAGES ── */
+    @media (max-width: 960px) {
+      .shop-layout { grid-template-columns: 1fr; }
+      .shop-sidebar { position: static; }
+      .kits-hero-grid { grid-template-columns: 1fr 1fr; }
+      .kit-feature-card:first-child { grid-column: span 2; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .offers-banners { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kits-hero-grid { grid-template-columns: 1fr; }
+      .kit-feature-card:first-child { grid-column: span 1; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: 1fr; }
+      .winebar-stats { gap: 24px; }
+      .shop-layout { padding: 0 12px 40px; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
       .footer-top { grid-template-columns: 1fr 1fr; }
@@ -1301,7 +1760,7 @@
 <!-- HEADER -->
 <header>
   <div class="header-inner">
-    <div class="logo-wrap" onclick="scrollTo(0,0)">
+    <div class="logo-wrap" onclick="navigateTo('home')">
       <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" fill="none">
         <path d="M80 10 L80 28 Q72 34 70 52 L70 170 Q70 182 80 185 Q90 182 90 170 L90 52 Q88 34 80 28 Z" stroke="#7A1618" stroke-width="3" fill="none"/>
         <line x1="72" y1="28" x2="88" y2="28" stroke="#7A1618" stroke-width="2.5"/>
@@ -1339,54 +1798,57 @@
 <nav>
   <div class="nav-inner">
     <div class="nav-item">
-      <a href="#vinhos" onclick="filterProducts('todos')">Vinhos</a>
+      <span onclick="navigateTo('vinhos')">Vinhos</span>
       <div class="dropdown">
         <div class="dropdown-title">Por Tipo</div>
-        <a href="#" onclick="filterProducts('tinto')">🍷 Tintos</a>
-        <a href="#" onclick="filterProducts('branco')">🥂 Brancos</a>
-        <a href="#" onclick="filterProducts('rose')">🌸 Rosés</a>
-        <a href="#" onclick="filterProducts('espumante')">✨ Espumantes</a>
+        <a href="#" onclick="navigateTo('vinhos','tinto')">🍷 Tintos</a>
+        <a href="#" onclick="navigateTo('vinhos','branco')">🥂 Brancos</a>
+        <a href="#" onclick="navigateTo('vinhos','rose')">🌸 Rosés</a>
+        <a href="#" onclick="navigateTo('vinhos','espumante')">✨ Espumantes</a>
         <hr>
         <div class="dropdown-title">Por Preço</div>
-        <a href="#">Até R$ 100</a>
-        <a href="#">R$ 100 a R$ 200</a>
-        <a href="#">Acima de R$ 200</a>
+        <a href="#" onclick="navigateTo('vinhos','ate100')">Até R$ 100</a>
+        <a href="#" onclick="navigateTo('vinhos','100a200')">R$ 100 a R$ 200</a>
+        <a href="#" onclick="navigateTo('vinhos','acima200')">Acima de R$ 200</a>
       </div>
     </div>
     <div class="nav-item">
-      <span>Acessórios</span>
+      <span onclick="navigateTo('acessorios')">Acessórios</span>
       <div class="dropdown">
-        <a href="#" onclick="filterProducts('acessorio')">🍾 Abridores</a>
-        <a href="#" onclick="filterProducts('acessorio')">🫙 Decantadores</a>
-        <a href="#" onclick="filterProducts('acessorio')">🥃 Taças e Copos</a>
-        <a href="#" onclick="filterProducts('acessorio')">❄️ Porta-garrafas</a>
+        <a href="#" onclick="navigateTo('acessorios','abridor')">🍾 Abridores</a>
+        <a href="#" onclick="navigateTo('acessorios','decantador')">🫙 Decantadores</a>
+        <a href="#" onclick="navigateTo('acessorios','tacas')">🥃 Taças e Copos</a>
+        <a href="#" onclick="navigateTo('acessorios','portarrafa')">❄️ Porta-garrafas</a>
       </div>
     </div>
     <div class="nav-item">
-      <span>Kits</span>
+      <span onclick="navigateTo('kits')">Kits</span>
       <div class="dropdown">
-        <a href="#" onclick="filterProducts('kit')">🎁 Kit Presente</a>
-        <a href="#" onclick="filterProducts('kit')">💑 Kit Casal</a>
-        <a href="#" onclick="filterProducts('kit')">🥂 Kit Degustação</a>
-        <a href="#" onclick="filterProducts('kit')">🎉 Kit Celebração</a>
+        <a href="#" onclick="navigateTo('kits','presente')">🎁 Kit Presente</a>
+        <a href="#" onclick="navigateTo('kits','casal')">💑 Kit Casal</a>
+        <a href="#" onclick="navigateTo('kits','degustacao')">🥂 Kit Degustação</a>
+        <a href="#" onclick="navigateTo('kits','celebracao')">🎉 Kit Celebração</a>
       </div>
     </div>
     <div class="nav-item">
-      <a href="#winebar">Wine Bar</a>
+      <span onclick="navigateTo('winebar')">Wine Bar</span>
     </div>
     <div class="nav-item">
-      <span>Aprenda</span>
+      <span onclick="navigateTo('aprenda')">Aprenda</span>
       <div class="dropdown">
-        <a href="#">📖 Guia de Harmonização</a>
-        <a href="#">🗺️ Regiões Vinícolas</a>
-        <a href="#">🍇 Uvas e Estilos</a>
+        <a href="#" onclick="navigateTo('aprenda','harmonizacao')">📖 Guia de Harmonização</a>
+        <a href="#" onclick="navigateTo('aprenda','regioes')">🗺️ Regiões Vinícolas</a>
+        <a href="#" onclick="navigateTo('aprenda','uvas')">🍇 Uvas e Estilos</a>
       </div>
     </div>
     <div class="nav-item">
-      <a href="#ofertas" style="color:#f5c8a8;font-weight:700;">🔥 Ofertas</a>
+      <span onclick="navigateTo('ofertas')" style="color:#f5c8a8;font-weight:700;">🔥 Ofertas</span>
     </div>
   </div>
 </nav>
+
+<!-- ════════════════════════════════════════ PAGE: HOME ════════════════════════════════════════ -->
+<div id="page-home" class="page active">
 
 <!-- HERO -->
 <section class="hero">
@@ -1609,6 +2071,609 @@
   </div>
 </div>
 
+</div><!-- /page-home -->
+
+<!-- ════════════════════════════════════════ PAGE: VINHOS ════════════════════════════════════════ -->
+<div id="page-vinhos" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Loja · Salvatori</div>
+      <h1>Nossa <em>Seleção</em> de Vinhos</h1>
+      <p>Mais de 200 rótulos cuidadosamente escolhidos — tintos, brancos, rosés, espumantes e mais.</p>
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <a onclick="navigateTo('home')">Início</a> <span>›</span> <span>Vinhos</span>
+  </div>
+  <div class="shop-layout">
+    <aside class="shop-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Tipo</div>
+        <div class="sidebar-options">
+          <label class="sidebar-option"><input type="checkbox" id="sf-tinto" onchange="applySidebarFilter()"> Tintos <span class="sidebar-option-count">42</span></label>
+          <label class="sidebar-option"><input type="checkbox" id="sf-branco" onchange="applySidebarFilter()"> Brancos <span class="sidebar-option-count">28</span></label>
+          <label class="sidebar-option"><input type="checkbox" id="sf-rose" onchange="applySidebarFilter()"> Rosés <span class="sidebar-option-count">14</span></label>
+          <label class="sidebar-option"><input type="checkbox" id="sf-espumante" onchange="applySidebarFilter()"> Espumantes <span class="sidebar-option-count">18</span></label>
+        </div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">País</div>
+        <div class="sidebar-options">
+          <label class="sidebar-option"><input type="checkbox"> Argentina <span class="sidebar-option-count">24</span></label>
+          <label class="sidebar-option"><input type="checkbox"> Chile <span class="sidebar-option-count">18</span></label>
+          <label class="sidebar-option"><input type="checkbox"> França <span class="sidebar-option-count">32</span></label>
+          <label class="sidebar-option"><input type="checkbox"> Itália <span class="sidebar-option-count">21</span></label>
+          <label class="sidebar-option"><input type="checkbox"> Portugal <span class="sidebar-option-count">16</span></label>
+          <label class="sidebar-option"><input type="checkbox"> Brasil <span class="sidebar-option-count">19</span></label>
+          <label class="sidebar-option"><input type="checkbox"> Espanha <span class="sidebar-option-count">12</span></label>
+        </div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Faixa de Preço</div>
+        <div class="price-range-wrap">
+          <input type="range" min="30" max="500" value="500" id="priceRange" oninput="updatePriceLabel(this.value)">
+          <div class="price-range-labels"><span>R$ 30</span><span id="priceLabel">até R$ 500</span></div>
+        </div>
+        <button class="btn-apply-filter" onclick="applySidebarFilter()">Aplicar Filtros</button>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Avaliação</div>
+        <div class="sidebar-options">
+          <label class="sidebar-option"><input type="checkbox"> ★★★★★ (5.0)</label>
+          <label class="sidebar-option"><input type="checkbox"> ★★★★☆ (4+)</label>
+          <label class="sidebar-option"><input type="checkbox"> ★★★☆☆ (3+)</label>
+        </div>
+      </div>
+    </aside>
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <p class="shop-count"><strong id="shopCount">12</strong> produtos encontrados</p>
+        <div class="shop-sort">
+          <span>Ordenar por</span>
+          <select id="shopSort" onchange="sortShopProducts()">
+            <option value="relevancia">Relevância</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="avaliacao">Maior avaliação</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-bar" id="filterBarVinhos">
+        <button class="filter-btn active" onclick="setShopFilter('todos',this)">Todos</button>
+        <button class="filter-btn" onclick="setShopFilter('tinto',this)">🍷 Tintos</button>
+        <button class="filter-btn" onclick="setShopFilter('branco',this)">🥂 Brancos</button>
+        <button class="filter-btn" onclick="setShopFilter('rose',this)">🌸 Rosés</button>
+        <button class="filter-btn" onclick="setShopFilter('espumante',this)">✨ Espumantes</button>
+      </div>
+      <div class="products-grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div><!-- /page-vinhos -->
+
+<!-- ════════════════════════════════════════ PAGE: ACESSÓRIOS ════════════════════════════════════════ -->
+<div id="page-acessorios" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Loja · Salvatori</div>
+      <h1>Acessórios para <em>Vinho</em></h1>
+      <p>Decantadores, taças, abridores e tudo que você precisa para elevar sua experiência.</p>
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <a onclick="navigateTo('home')">Início</a> <span>›</span> <span>Acessórios</span>
+  </div>
+
+  <!-- Categories strip de acessórios -->
+  <div style="background:var(--secondary-cream);padding:36px 24px;">
+    <div style="max-width:1280px;margin:0 auto;">
+      <h2 class="strip-title">Categorias de Acessórios</h2>
+      <div class="categories-grid">
+        <div class="cat-card" onclick="setAcessorioFilter('decantador')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1547595628-c61a29f498af?w=300&q=75&auto=format&fit=crop" alt="Decantadores" loading="lazy"/>
+          <div class="cat-body"><div class="cat-label">Decantadores</div><div class="cat-count">8 itens</div></div>
+        </div>
+        <div class="cat-card" onclick="setAcessorioFilter('tacas')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=300&q=75&auto=format&fit=crop" alt="Taças" loading="lazy"/>
+          <div class="cat-body"><div class="cat-label">Taças</div><div class="cat-count">12 itens</div></div>
+        </div>
+        <div class="cat-card" onclick="setAcessorioFilter('abridor')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&q=75&auto=format&fit=crop" alt="Abridores" loading="lazy"/>
+          <div class="cat-body"><div class="cat-label">Abridores</div><div class="cat-count">6 itens</div></div>
+        </div>
+        <div class="cat-card" onclick="setAcessorioFilter('adega')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=300&q=75&auto=format&fit=crop" alt="Adegas" loading="lazy"/>
+          <div class="cat-body"><div class="cat-label">Adegas</div><div class="cat-count">5 itens</div></div>
+        </div>
+        <div class="cat-card" onclick="setAcessorioFilter('tampa')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=300&q=75&auto=format&fit=crop" alt="Tampas" loading="lazy"/>
+          <div class="cat-body"><div class="cat-label">Tampas e Vedadores</div><div class="cat-count">4 itens</div></div>
+        </div>
+        <div class="cat-card" onclick="setAcessorioFilter('termometro')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=300&q=75&auto=format&fit=crop" alt="Termômetros" loading="lazy"/>
+          <div class="cat-body"><div class="cat-label">Termômetros</div><div class="cat-count">3 itens</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Todos os <span>Acessórios</span></h2>
+        <p class="section-subtitle">Itens selecionados para sommelier e entusiastas</p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setAcessorioFilter('todos',this)">Todos</button>
+      <button class="filter-btn" onclick="setAcessorioFilter('decantador',this)">🫙 Decantadores</button>
+      <button class="filter-btn" onclick="setAcessorioFilter('tacas',this)">🥃 Taças</button>
+      <button class="filter-btn" onclick="setAcessorioFilter('abridor',this)">🍾 Abridores</button>
+    </div>
+    <div class="products-grid" id="acessoriosGrid"></div>
+  </div>
+
+  <!-- Banner upsell acessórios -->
+  <div style="background:var(--secondary-cream);padding:56px 24px;text-align:center;">
+    <div style="max-width:600px;margin:0 auto;">
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;">Dica Salvatori</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--text-dark);margin-bottom:14px;">O acessório certo <em style="font-style:italic;color:var(--primary)">transforma</em> a experiência</h2>
+      <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.72;margin-bottom:28px;">Um bom decantador pode revelar aromas escondidos em um tinto jovem. Taças adequadas ao estilo do vinho intensificam cada gole. Nossa equipe te ajuda a escolher.</p>
+      <button class="btn-primary" style="background:var(--primary);color:#fff;" onclick="openWhatsApp()">💬 Falar com um Especialista</button>
+    </div>
+  </div>
+</div><!-- /page-acessorios -->
+
+<!-- ════════════════════════════════════════ PAGE: KITS ════════════════════════════════════════ -->
+<div id="page-kits" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Presente Perfeito</div>
+      <h1>Kits e <em>Presentes</em></h1>
+      <p>Monte um kit personalizado ou escolha entre nossas seleções especiais. Perfeito para qualquer ocasião.</p>
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <a onclick="navigateTo('home')">Início</a> <span>›</span> <span>Kits</span>
+  </div>
+
+  <!-- Feature cards de kits -->
+  <div style="padding:40px 0 0;">
+    <div class="kits-hero-grid">
+      <div class="kit-feature-card" onclick="addKitToCart(7)">
+        <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=900&q=80&auto=format&fit=crop" alt="Kit Degustação"/>
+        <div class="kit-feature-overlay"></div>
+        <div class="kit-feature-body">
+          <div class="kit-feature-tag">Mais Vendido</div>
+          <div class="kit-feature-title">Kit Degustação<br>3 Tintos Premiados</div>
+          <div class="kit-feature-price">R$ 249,90 <small style="font-size:0.72rem;color:rgba(255,255,255,0.55);text-decoration:line-through;display:inline;">R$ 299,90</small></div>
+          <button class="btn-kit-add">Adicionar ao Carrinho</button>
+        </div>
+      </div>
+      <div class="kit-feature-card" onclick="addKitToCart(11)">
+        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600&q=80&auto=format&fit=crop" alt="Kit Casal"/>
+        <div class="kit-feature-overlay"></div>
+        <div class="kit-feature-body">
+          <div class="kit-feature-tag" style="background:var(--tertiary)">Exclusivo</div>
+          <div class="kit-feature-title">Kit Presente Casal</div>
+          <div class="kit-feature-price">R$ 189,90</div>
+          <button class="btn-kit-add">Adicionar ao Carrinho</button>
+        </div>
+      </div>
+      <div class="kit-feature-card" onclick="navigateTo('kits','celebracao')">
+        <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?w=600&q=80&auto=format&fit=crop" alt="Kit Espumantes"/>
+        <div class="kit-feature-overlay"></div>
+        <div class="kit-feature-body">
+          <div class="kit-feature-tag">Novidade</div>
+          <div class="kit-feature-title">Kit Celebração Espumantes</div>
+          <div class="kit-feature-price">R$ 219,90</div>
+          <button class="btn-kit-add">Ver Kit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kits grid produtos -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Todos os <span>Kits</span></h2>
+        <p class="section-subtitle">Seleções prontas para presentear com muito estilo</p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setKitFilter('todos',this)">Todos</button>
+      <button class="filter-btn" onclick="setKitFilter('presente',this)">🎁 Presente</button>
+      <button class="filter-btn" onclick="setKitFilter('casal',this)">💑 Casal</button>
+      <button class="filter-btn" onclick="setKitFilter('degustacao',this)">🥂 Degustação</button>
+      <button class="filter-btn" onclick="setKitFilter('celebracao',this)">🎉 Celebração</button>
+    </div>
+    <div class="products-grid" id="kitsGrid"></div>
+  </div>
+
+  <!-- Kit personalizado CTA -->
+  <div class="kit-builder-cta">
+    <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:12px;">Experiência Exclusiva</div>
+    <h2>Monte seu Kit <em style="font-style:italic;color:#f5c8a8">Personalizado</em></h2>
+    <p>Escolha os vinhos, a embalagem e adicione uma mensagem especial. Criamos o kit perfeito para cada ocasião.</p>
+    <div class="kit-steps">
+      <div class="kit-step">
+        <div class="kit-step-num">1</div>
+        <p>Escolha de 2 a 6 garrafas da nossa seleção</p>
+      </div>
+      <div class="kit-step">
+        <div class="kit-step-num">2</div>
+        <p>Selecione a embalagem e o estilo de apresentação</p>
+      </div>
+      <div class="kit-step">
+        <div class="kit-step-num">3</div>
+        <p>Adicione um cartão com mensagem personalizada</p>
+      </div>
+      <div class="kit-step">
+        <div class="kit-step-num">4</div>
+        <p>Receba em casa ou retire no Wine Bar</p>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="openWhatsApp()">💬 Montar Kit Personalizado via WhatsApp</button>
+  </div>
+</div><!-- /page-kits -->
+
+<!-- ════════════════════════════════════════ PAGE: WINE BAR ════════════════════════════════════════ -->
+<div id="page-winebar" class="page">
+  <!-- Hero -->
+  <div class="winebar-page-hero">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80&auto=format&fit=crop" alt="Salvatori Wine Bar"/>
+    <div class="winebar-page-hero-overlay"></div>
+    <div class="winebar-page-hero-content">
+      <div class="page-hero-eyebrow" style="margin-bottom:18px;">Wine Bar · Barueri, SP</div>
+      <h1>Um lugar para <em>brindar</em>,<br>aprender e fazer amigos</h1>
+      <p>Na Salvatori, cada taça é uma história. Venha descobrir rótulos incríveis, participar de eventos e desfrutar do melhor da cultura do vinho em Barueri.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="openWhatsApp()">Reservar Mesa</button>
+        <button class="btn-outline-white" onclick="scrollToEvents()">Ver Eventos</button>
+      </div>
+      <div class="winebar-stats">
+        <div class="winebar-stat">
+          <div class="winebar-stat-num">+200</div>
+          <div class="winebar-stat-label">Rótulos</div>
+        </div>
+        <div class="winebar-stat">
+          <div class="winebar-stat-num">7</div>
+          <div class="winebar-stat-label">Anos de história</div>
+        </div>
+        <div class="winebar-stat">
+          <div class="winebar-stat-num">+4k</div>
+          <div class="winebar-stat-label">Clientes</div>
+        </div>
+        <div class="winebar-stat">
+          <div class="winebar-stat-num">4.9★</div>
+          <div class="winebar-stat-label">Avaliação Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sobre o Wine Bar -->
+  <div style="max-width:1280px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;" class="editorial-grid">
+    <div>
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--primary);margin-bottom:14px;">Nossa História</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--text-dark);margin-bottom:18px;line-height:1.25;">Nascemos da <em style="font-style:italic;color:var(--primary)">paixão</em> pelo vinho</h2>
+      <p style="color:var(--text-mid);font-size:0.95rem;line-height:1.78;margin-bottom:18px;">A Salvatori nasceu em 2017 com um propósito simples: tornar o vinho mais acessível e prazeroso para todos. O que começou como uma pequena adega em Barueri, hoje é um Wine Bar completo com mais de 200 rótulos nacionais e importados.</p>
+      <p style="color:var(--text-mid);font-size:0.95rem;line-height:1.78;margin-bottom:28px;">Nosso espaço foi criado para quem quer aprender, explorar e se conectar. Seja para uma taça casual após o trabalho, uma degustação guiada ou um evento especial — a Salvatori tem o ambiente perfeito.</p>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--primary);">2017</div>
+          <div style="font-size:0.76rem;color:var(--text-light);letter-spacing:0.06em;text-transform:uppercase;">Fundação</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--primary);">18+</div>
+          <div style="font-size:0.76rem;color:var(--text-light);letter-spacing:0.06em;text-transform:uppercase;">Eventos/mês</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--primary);">3</div>
+          <div style="font-size:0.76rem;color:var(--text-light);letter-spacing:0.06em;text-transform:uppercase;">Sommeliers</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=700&q=80&auto=format&fit=crop" alt="Wine Bar Salvatori" style="width:100%;height:420px;object-fit:cover;border-radius:20px;"/>
+    </div>
+  </div>
+
+  <!-- Cardápio / Menu -->
+  <div style="background:var(--secondary-cream);">
+    <div class="menu-section">
+      <div style="text-align:center;margin-bottom:36px;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--primary);margin-bottom:10px;">Wine Bar</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--text-dark);">Cardápio de <span style="color:var(--primary)">Taças</span></h2>
+      </div>
+      <div class="menu-tabs">
+        <button class="menu-tab active" onclick="setMenuTab('taças',this)">🍷 Taças</button>
+        <button class="menu-tab" onclick="setMenuTab('garrafas',this)">🍾 Garrafas</button>
+        <button class="menu-tab" onclick="setMenuTab('tábuas',this)">🧀 Tábuas</button>
+        <button class="menu-tab" onclick="setMenuTab('espumantes',this)">✨ Espumantes</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+
+  <!-- Eventos -->
+  <div style="padding:0 0 20px;">
+    <div style="max-width:1280px;margin:0 auto;padding:56px 24px 28px;" id="eventos-section">
+      <div style="text-align:center;margin-bottom:36px;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--primary);margin-bottom:10px;">Agenda</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--text-dark);">Próximos <span style="color:var(--primary)">Eventos</span></h2>
+        <p style="font-size:0.9rem;color:var(--text-mid);margin-top:8px;">Degustações, jantares harmonizados e noites temáticas</p>
+      </div>
+    </div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </div>
+
+  <!-- Localização e horários -->
+  <div class="winebar-section" style="min-height:380px;">
+    <img class="winebar-bg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=60&auto=format&fit=crop" alt="Localização"/>
+    <div class="winebar-overlay"></div>
+    <div class="winebar-inner">
+      <div class="winebar-text">
+        <div class="winebar-eyebrow">Como chegar</div>
+        <h2 class="winebar-title">Visite-nos em Barueri</h2>
+        <p class="winebar-desc">Estamos no coração de Barueri, com estacionamento próximo e fácil acesso pelo transporte público.</p>
+        <div class="winebar-info">
+          <div class="winebar-info-item"><span>📍</span> Av. Brasil, 420 – Jd. Barueri, Barueri – SP</div>
+          <div class="winebar-info-item"><span>📱</span> (11) 94251-5242</div>
+          <div class="winebar-info-item"><span>🕐</span> Seg–Sex: 11h–21h · Sáb: 10h–22h · Dom: 12h–18h</div>
+          <div class="winebar-info-item"><span>🚇</span> A 5 min da Estação Barueri</div>
+          <div class="winebar-info-item"><span>🅿️</span> Estacionamento próprio</div>
+        </div>
+        <button class="btn-primary" onclick="openWhatsApp()">Fazer Reserva</button>
+      </div>
+      <div class="winebar-map">
+        <iframe src="https://maps.google.com/maps?q=Barueri,+SP,+Brasil&output=embed" allowfullscreen="" loading="lazy" title="Localização Salvatori"></iframe>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-winebar -->
+
+<!-- ════════════════════════════════════════ PAGE: APRENDA ════════════════════════════════════════ -->
+<div id="page-aprenda" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Cultura do Vinho</div>
+      <h1>Aprenda sobre <em>Vinhos</em></h1>
+      <p>Guias de harmonização, regiões vinícolas, uvas e muito mais para você aprofundar seu conhecimento.</p>
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <a onclick="navigateTo('home')">Início</a> <span>›</span> <span>Aprenda</span>
+  </div>
+
+  <!-- Categorias temáticas -->
+  <div style="background:var(--secondary-cream);padding:40px 24px;">
+    <div style="max-width:1280px;margin:0 auto;">
+      <div class="categories-grid" style="justify-content:center;gap:16px;">
+        <div class="cat-card" style="min-width:140px;" onclick="setLearnFilter('harmonizacao')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&q=75&auto=format&fit=crop" alt="Harmonização"/>
+          <div class="cat-body"><div class="cat-label">Harmonização</div><div class="cat-count">12 artigos</div></div>
+        </div>
+        <div class="cat-card" style="min-width:140px;" onclick="setLearnFilter('regioes')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=300&q=75&auto=format&fit=crop" alt="Regiões"/>
+          <div class="cat-body"><div class="cat-label">Regiões Vinícolas</div><div class="cat-count">18 artigos</div></div>
+        </div>
+        <div class="cat-card" style="min-width:140px;" onclick="setLearnFilter('uvas')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1453783879195-c908deb03bac?w=300&q=75&auto=format&fit=crop" alt="Uvas"/>
+          <div class="cat-body"><div class="cat-label">Uvas e Estilos</div><div class="cat-count">9 artigos</div></div>
+        </div>
+        <div class="cat-card" style="min-width:140px;" onclick="setLearnFilter('degustacao')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=300&q=75&auto=format&fit=crop" alt="Degustação"/>
+          <div class="cat-body"><div class="cat-label">Como Degustar</div><div class="cat-count">7 artigos</div></div>
+        </div>
+        <div class="cat-card" style="min-width:140px;" onclick="setLearnFilter('servico')">
+          <img class="cat-img" src="https://images.unsplash.com/photo-1547595628-c61a29f498af?w=300&q=75&auto=format&fit=crop" alt="Serviço"/>
+          <div class="cat-body"><div class="cat-label">Serviço e Temperatura</div><div class="cat-count">6 artigos</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog grid -->
+  <div style="padding:48px 0;">
+    <div class="blog-grid">
+      <div>
+        <!-- Artigo destaque -->
+        <div class="blog-featured">
+          <img class="blog-featured-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80&auto=format&fit=crop" alt="Harmonização"/>
+          <div class="blog-featured-body">
+            <div class="blog-tag">Harmonização</div>
+            <div class="blog-featured-title">O Guia Definitivo de Harmonização: Vinho e Comida em Perfeita Sintonia</div>
+            <p class="blog-featured-excerpt">Entender a harmonia entre vinho e comida é uma das habilidades mais prazerosas para um apreciador. Neste guia completo, exploramos os princípios fundamentais — desde a clássica regra do "tinto com carne" até as combinações surpreendentes que vão mudar sua percepção sobre vinho.</p>
+            <div class="blog-meta">
+              <span>Por Sommelier Lucas Andrade</span>
+              <div class="blog-meta-dot"></div>
+              <span>15 min de leitura</span>
+              <div class="blog-meta-dot"></div>
+              <span>Mar 2025</span>
+            </div>
+            <button class="btn-read-more" onclick="openWhatsApp()">Ler Artigo Completo →</button>
+          </div>
+        </div>
+
+        <!-- Artigos secundários -->
+        <div class="blog-list">
+          <div class="blog-card">
+            <img class="blog-card-img" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=200&q=75&auto=format&fit=crop" alt="Malbec"/>
+            <div>
+              <div class="blog-tag">Uvas e Estilos</div>
+              <div class="blog-card-title">Malbec: a uva argentina que conquistou o mundo</div>
+              <p class="blog-card-excerpt">Como uma uva francesa desprezada se tornou símbolo da enologia argentina e uma das mais populares do Brasil.</p>
+              <div class="blog-card-meta">Por Ana Salvatori · 8 min · Fev 2025</div>
+            </div>
+          </div>
+          <div class="blog-card">
+            <img class="blog-card-img" src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=200&q=75&auto=format&fit=crop" alt="Mendoza"/>
+            <div>
+              <div class="blog-tag">Regiões Vinícolas</div>
+              <div class="blog-card-title">Mendoza: no coração dos Andes, os melhores tintos do mundo</div>
+              <p class="blog-card-excerpt">Uma viagem à principal região vinícola da Argentina — altitude, terroir e tradição que resultam em vinhos excepcionais.</p>
+              <div class="blog-card-meta">Por Rafael Costa · 10 min · Jan 2025</div>
+            </div>
+          </div>
+          <div class="blog-card">
+            <img class="blog-card-img" src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?w=200&q=75&auto=format&fit=crop" alt="Espumantes"/>
+            <div>
+              <div class="blog-tag">Como Degustar</div>
+              <div class="blog-card-title">Espumantes: além do Champagne — guia completo dos estilos</div>
+              <p class="blog-card-excerpt">Prosecco, Cava, Crémant, Espumante Nacional — cada um tem sua personalidade. Saiba como escolher para cada momento.</p>
+              <div class="blog-card-meta">Por Sommelier Lucas Andrade · 7 min · Dez 2024</div>
+            </div>
+          </div>
+          <div class="blog-card">
+            <img class="blog-card-img" src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=200&q=75&auto=format&fit=crop" alt="Temperatura"/>
+            <div>
+              <div class="blog-tag">Serviço e Temperatura</div>
+              <div class="blog-card-title">Na temperatura certa: como servir cada tipo de vinho</div>
+              <p class="blog-card-excerpt">Temperatura é um dos fatores que mais impacta a experiência. Aprenda as faixas ideais para tintos, brancos, rosés e espumantes.</p>
+              <div class="blog-card-meta">Por Ana Salvatori · 5 min · Nov 2024</div>
+            </div>
+          </div>
+          <div class="blog-card">
+            <img class="blog-card-img" src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=200&q=75&auto=format&fit=crop" alt="Branco"/>
+            <div>
+              <div class="blog-tag">Harmonização</div>
+              <div class="blog-card-title">Vinhos brancos além do peixe: harmonizações que surpreendem</div>
+              <p class="blog-card-excerpt">Chardonnay com frango grelhado, Riesling com comida asiática, Sauvignon Blanc com queijo de cabra... explore novos horizontes.</p>
+              <div class="blog-card-meta">Por Rafael Costa · 6 min · Out 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar blog -->
+      <div class="blog-sidebar">
+        <div class="blog-sidebar-block">
+          <div class="blog-sidebar-title">Tópicos</div>
+          <div>
+            <span class="topic-tag" onclick="setLearnFilter('harmonizacao')">🍽️ Harmonização</span>
+            <span class="topic-tag" onclick="setLearnFilter('regioes')">🗺️ Regiões</span>
+            <span class="topic-tag" onclick="setLearnFilter('uvas')">🍇 Uvas</span>
+            <span class="topic-tag" onclick="setLearnFilter('degustacao')">🔍 Degustação</span>
+            <span class="topic-tag" onclick="setLearnFilter('espumante')">✨ Espumantes</span>
+            <span class="topic-tag" onclick="setLearnFilter('servico')">🌡️ Serviço</span>
+            <span class="topic-tag" onclick="setLearnFilter('terroir')">🌍 Terroir</span>
+            <span class="topic-tag" onclick="setLearnFilter('natural')">🌿 Vinhos Naturais</span>
+          </div>
+        </div>
+        <div class="blog-sidebar-block">
+          <div class="blog-sidebar-title">Newsletter Salvatori</div>
+          <p style="font-size:0.84rem;color:var(--text-mid);line-height:1.65;margin-bottom:14px;">Receba dicas semanais de vinho, ofertas exclusivas e novidades diretamente no seu e-mail.</p>
+          <div class="newsletter-form">
+            <input type="text" placeholder="Seu nome"/>
+            <input type="email" placeholder="Seu e-mail"/>
+            <button onclick="showToast('✉️ Inscrição realizada com sucesso!')">Quero receber!</button>
+          </div>
+        </div>
+        <div class="blog-sidebar-block">
+          <div class="blog-sidebar-title">Guias em Destaque</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px;border-radius:10px;transition:background .15s;" onmouseover="this.style.background='var(--secondary-cream)'" onmouseout="this.style.background='transparent'">
+              <div style="width:50px;height:50px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">📖</div>
+              <div><div style="font-size:0.86rem;font-weight:600;color:var(--text-dark);">Guia do Iniciante</div><div style="font-size:0.74rem;color:var(--text-light);">Para quem está começando</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px;border-radius:10px;transition:background .15s;" onmouseover="this.style.background='var(--secondary-cream)'" onmouseout="this.style.background='transparent'">
+              <div style="width:50px;height:50px;background:var(--tertiary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🗺️</div>
+              <div><div style="font-size:0.86rem;font-weight:600;color:var(--text-dark);">Atlas de Regiões</div><div style="font-size:0.74rem;color:var(--text-light);">França, Itália, Argentina…</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px;border-radius:10px;transition:background .15s;" onmouseover="this.style.background='var(--secondary-cream)'" onmouseout="this.style.background='transparent'">
+              <div style="width:50px;height:50px;background:#b07d00;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🍽️</div>
+              <div><div style="font-size:0.86rem;font-weight:600;color:var(--text-dark);">Harmonizações Clássicas</div><div style="font-size:0.74rem;color:var(--text-light);">Combinações infalíveis</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="blog-sidebar-block" style="background:var(--primary);">
+          <div style="color:#f5c8a8;font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px;">Aprenda na Prática</div>
+          <p style="color:rgba(255,255,255,0.82);font-size:0.88rem;line-height:1.65;margin-bottom:16px;">Participe de uma de nossas degustações guiadas por sommeliers. Experiências únicas toda semana no Wine Bar.</p>
+          <button class="btn-primary" style="width:100%;" onclick="navigateTo('winebar')">Ver Eventos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-aprenda -->
+
+<!-- ════════════════════════════════════════ PAGE: OFERTAS ════════════════════════════════════════ -->
+<div id="page-ofertas" class="page">
+  <!-- Countdown -->
+  <div class="offers-countdown">
+    <div class="countdown-inner">
+      <div class="countdown-label">🔥 PROMOÇÃO RELÂMPAGO — termina em:</div>
+      <div class="countdown-timer">
+        <div class="countdown-unit">
+          <div class="countdown-num" id="cd-h">08</div>
+          <div class="countdown-unit-label">Horas</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-num" id="cd-m">34</div>
+          <div class="countdown-unit-label">Min</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-num" id="cd-s">17</div>
+          <div class="countdown-unit-label">Seg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-hero" style="padding:40px 24px 36px;">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">Promoções Exclusivas</div>
+      <h1>Ofertas <em>Imperdíveis</em></h1>
+      <p>Os melhores vinhos com descontos especiais — por tempo limitado.</p>
+    </div>
+  </div>
+
+  <!-- Banners de oferta -->
+  <div class="offers-banners">
+    <div class="offer-banner-card">
+      <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=700&q=80&auto=format&fit=crop" alt="Tintos em oferta"/>
+      <div class="offer-banner-overlay" style="background:linear-gradient(0deg,rgba(122,22,24,0.88) 0%,rgba(0,0,0,0.1) 70%);"></div>
+      <div class="offer-banner-body">
+        <div class="offer-banner-pct">–20%</div>
+        <div class="offer-banner-title">Todos os Tintos Argentinos</div>
+        <div class="offer-banner-sub">Promoção válida até domingo</div>
+      </div>
+    </div>
+    <div class="offer-banner-card">
+      <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?w=700&q=80&auto=format&fit=crop" alt="Espumantes em oferta"/>
+      <div class="offer-banner-overlay" style="background:linear-gradient(0deg,rgba(5,59,0,0.88) 0%,rgba(0,0,0,0.1) 70%);"></div>
+      <div class="offer-banner-body">
+        <div class="offer-banner-pct">–15%</div>
+        <div class="offer-banner-title">Espumantes para Celebrar</div>
+        <div class="offer-banner-sub">Frete grátis incluso</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Produtos em oferta -->
+  <div class="flash-deals-section">
+    <div class="flash-deals-title">
+      Produtos em Oferta
+      <span class="flash-badge">⚡ FLASH</span>
+    </div>
+    <div class="products-grid" id="ofertasGrid"></div>
+  </div>
+
+  <!-- CTA clube -->
+  <div style="background:var(--secondary-cream);padding:60px 24px;text-align:center;">
+    <div style="max-width:620px;margin:0 auto;">
+      <div style="font-size:3rem;margin-bottom:16px;">🍷</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--text-dark);margin-bottom:14px;">Acesse <span style="color:var(--primary)">Ofertas Exclusivas</span> antes de todo mundo</h2>
+      <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.72;margin-bottom:28px;">Membros do nosso clube de WhatsApp recebem alertas de promoções relâmpago, acesso antecipado a rótulos raros e convites para eventos exclusivos.</p>
+      <button class="btn-primary" style="background:var(--primary);color:#fff;font-size:1rem;padding:16px 36px;" onclick="openWhatsApp()">
+        📲 Entrar no Grupo de Ofertas
+      </button>
+    </div>
+  </div>
+</div><!-- /page-ofertas -->
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -1634,21 +2699,21 @@
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Loja</div>
-        <a href="#">Vinhos Tintos</a>
-        <a href="#">Vinhos Brancos</a>
-        <a href="#">Rosés</a>
-        <a href="#">Espumantes</a>
-        <a href="#">Acessórios</a>
-        <a href="#">Kits Presente</a>
+        <a onclick="navigateTo('vinhos','tinto')" style="cursor:pointer;">Vinhos Tintos</a>
+        <a onclick="navigateTo('vinhos','branco')" style="cursor:pointer;">Vinhos Brancos</a>
+        <a onclick="navigateTo('vinhos','rose')" style="cursor:pointer;">Rosés</a>
+        <a onclick="navigateTo('vinhos','espumante')" style="cursor:pointer;">Espumantes</a>
+        <a onclick="navigateTo('acessorios')" style="cursor:pointer;">Acessórios</a>
+        <a onclick="navigateTo('kits')" style="cursor:pointer;">Kits Presente</a>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Salvatori</div>
-        <a href="#">Nossa História</a>
-        <a href="#">Wine Bar</a>
-        <a href="#">Clube de Vinhos</a>
-        <a href="#">Eventos</a>
-        <a href="#">Blog</a>
-        <a href="#">Trabalhe Conosco</a>
+        <a onclick="navigateTo('winebar')" style="cursor:pointer;">Nossa História</a>
+        <a onclick="navigateTo('winebar')" style="cursor:pointer;">Wine Bar</a>
+        <a onclick="navigateTo('kits')" style="cursor:pointer;">Clube de Vinhos</a>
+        <a onclick="navigateTo('winebar')" style="cursor:pointer;">Eventos</a>
+        <a onclick="navigateTo('aprenda')" style="cursor:pointer;">Blog</a>
+        <a href="https://wa.me/5511942515242" target="_blank">Trabalhe Conosco</a>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Atendimento</div>
@@ -1951,6 +3016,292 @@
   document.getElementById('searchInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') doSearch();
   });
+
+  // ── SPA NAVIGATION ──
+  function navigateTo(page, subfilter) {
+    // Oculta todas
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('page-' + page);
+    if (el) {
+      el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // Inicializar conteúdo das páginas
+    if (page === 'vinhos') { renderShopProducts(subfilter || 'todos'); }
+    if (page === 'acessorios') { renderAcessoriosGrid(); }
+    if (page === 'kits') { renderKitsGrid(); }
+    if (page === 'winebar') { renderMenuGrid('taças'); renderEventsGrid(); }
+    if (page === 'ofertas') { renderOfertasGrid(); startCountdown(); }
+  }
+
+  // ── SHOP PAGE ──
+  let shopFilter = 'todos';
+  function setShopFilter(filter, btn) {
+    shopFilter = filter;
+    renderShopProducts(filter);
+    if (btn) {
+      document.querySelectorAll('#filterBarVinhos .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  }
+  function renderShopProducts(filter) {
+    shopFilter = filter || 'todos';
+    const grid = document.getElementById('shopGrid');
+    if (!grid) return;
+    let filtered = filter === 'todos' ? products : products.filter(p => p.cat === filter);
+    // price filter
+    const priceRange = document.getElementById('priceRange');
+    if (priceRange) filtered = filtered.filter(p => p.price <= parseInt(priceRange.value));
+    document.getElementById('shopCount').textContent = filtered.length;
+    grid.innerHTML = filtered.map(p => productCardHTML(p)).join('');
+  }
+  function updatePriceLabel(val) {
+    const el = document.getElementById('priceLabel');
+    if (el) el.textContent = `até R$ ${parseInt(val).toLocaleString('pt-BR')}`;
+  }
+  function applySidebarFilter() {
+    const tinto = document.getElementById('sf-tinto')?.checked;
+    const branco = document.getElementById('sf-branco')?.checked;
+    const rose = document.getElementById('sf-rose')?.checked;
+    const espumante = document.getElementById('sf-espumante')?.checked;
+    const anyChecked = tinto || branco || rose || espumante;
+    const grid = document.getElementById('shopGrid');
+    if (!grid) return;
+    let filtered = products.filter(p => ['tinto','branco','rose','espumante'].includes(p.cat));
+    if (anyChecked) {
+      filtered = filtered.filter(p =>
+        (tinto && p.cat==='tinto') ||
+        (branco && p.cat==='branco') ||
+        (rose && p.cat==='rose') ||
+        (espumante && p.cat==='espumante')
+      );
+    }
+    const priceRange = document.getElementById('priceRange');
+    if (priceRange) filtered = filtered.filter(p => p.price <= parseInt(priceRange.value));
+    document.getElementById('shopCount').textContent = filtered.length;
+    grid.innerHTML = filtered.map(p => productCardHTML(p)).join('');
+    showToast(`✅ ${filtered.length} produtos encontrados`);
+  }
+  function sortShopProducts() {
+    const sort = document.getElementById('shopSort').value;
+    const grid = document.getElementById('shopGrid');
+    if (!grid) return;
+    let filtered = shopFilter === 'todos' ? [...products] : products.filter(p => p.cat === shopFilter);
+    if (sort === 'menor') filtered.sort((a,b) => a.price - b.price);
+    else if (sort === 'maior') filtered.sort((a,b) => b.price - a.price);
+    else if (sort === 'avaliacao') filtered.sort((a,b) => b.rating - a.rating);
+    document.getElementById('shopCount').textContent = filtered.length;
+    grid.innerHTML = filtered.map(p => productCardHTML(p)).join('');
+  }
+
+  // ── ACESSÓRIOS PAGE ──
+  const acessoriosData = [
+    { id: 8, name: "Decantador Crystal", region: "Acessório Premium", type: "Decantador · Cristal", subcat: "decantador", price: 189.90, oldPrice: null, rating: 4.9, reviews: 19, badge: null, img: "https://images.unsplash.com/photo-1547595628-c61a29f498af?w=400&q=75&auto=format&fit=crop" },
+    { id: 12, name: "Taças Borgonha (2 un)", region: "Acessório", type: "Taças · Cristal", subcat: "tacas", price: 129.90, oldPrice: null, rating: 4.8, reviews: 23, badge: null, img: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=400&q=75&auto=format&fit=crop" },
+    { id: 13, name: "Saca-rolhas Sommelier", region: "Acessório", type: "Abridor · Profissional", subcat: "abridor", price: 89.90, oldPrice: 110.00, rating: 4.7, reviews: 42, badge: "Oferta", img: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&q=75&auto=format&fit=crop" },
+    { id: 14, name: "Taças Bordeaux (4 un)", region: "Acessório Premium", type: "Taças · Cristal Fino", subcat: "tacas", price: 219.90, oldPrice: null, rating: 5.0, reviews: 14, badge: "Premium", img: "https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?w=400&q=75&auto=format&fit=crop" },
+    { id: 15, name: "Aerador de Vinho", region: "Acessório", type: "Aerador · Inox", subcat: "abridor", price: 59.90, oldPrice: null, rating: 4.6, reviews: 38, badge: null, img: "https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=400&q=75&auto=format&fit=crop" },
+    { id: 16, name: "Bag de Transporte 2 Gar.", region: "Acessório", type: "Bolsa · Térmico", subcat: "portarrafa", price: 79.90, oldPrice: null, rating: 4.5, reviews: 27, badge: null, img: "https://images.unsplash.com/photo-1561461255-b9d9ad5b0fd8?w=400&q=75&auto=format&fit=crop" },
+  ];
+  let acessorioFilter = 'todos';
+  function setAcessorioFilter(filter, btn) {
+    acessorioFilter = filter;
+    renderAcessoriosGrid();
+    if (btn) {
+      btn.closest('.filter-bar')?.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  }
+  function renderAcessoriosGrid() {
+    const grid = document.getElementById('acessoriosGrid');
+    if (!grid) return;
+    const filtered = acessorioFilter === 'todos' ? acessoriosData : acessoriosData.filter(a => a.subcat === acessorioFilter);
+    grid.innerHTML = filtered.map(p => productCardHTML(p)).join('');
+  }
+
+  // ── KITS PAGE ──
+  const kitsData = [
+    { id: 7, name: "Kit Degustação 3 Tintos", region: "Seleção Salvatori", type: "Kit · Tintos", subcat: "degustacao", price: 249.90, oldPrice: 299.90, rating: 5.0, reviews: 28, badge: "Exclusivo", img: "https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=75&auto=format&fit=crop" },
+    { id: 11, name: "Kit Presente Casal", region: "Seleção Salvatori", type: "Kit · Presente", subcat: "presente", price: 189.90, oldPrice: 229.90, rating: 4.9, reviews: 35, badge: "Exclusivo", img: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&q=75&auto=format&fit=crop" },
+    { id: 17, name: "Kit Espumantes Celebração", region: "Seleção Salvatori", type: "Kit · Espumantes", subcat: "celebracao", price: 219.90, oldPrice: null, rating: 4.8, reviews: 22, badge: "Novidade", img: "https://images.unsplash.com/photo-1566552881560-0be862a7c445?w=400&q=75&auto=format&fit=crop" },
+    { id: 18, name: "Kit Iniciante no Vinho", region: "Seleção Salvatori", type: "Kit · Introdução", subcat: "presente", price: 149.90, oldPrice: 179.90, rating: 4.7, reviews: 51, badge: "Oferta", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=75&auto=format&fit=crop" },
+    { id: 19, name: "Kit Casal com Taças", region: "Seleção Salvatori", type: "Kit · Casal + Acessórios", subcat: "casal", price: 259.90, oldPrice: null, rating: 5.0, reviews: 18, badge: "Exclusivo", img: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=400&q=75&auto=format&fit=crop" },
+    { id: 20, name: "Kit Degustação 5 Países", region: "Seleção Salvatori", type: "Kit · Internacional", subcat: "degustacao", price: 389.90, oldPrice: 449.90, rating: 5.0, reviews: 12, badge: "Premium", img: "https://images.unsplash.com/photo-1474722883778-792e7990302f?w=400&q=75&auto=format&fit=crop" },
+  ];
+  let kitFilter = 'todos';
+  function setKitFilter(filter, btn) {
+    kitFilter = filter;
+    renderKitsGrid();
+    if (btn) {
+      btn.closest('.filter-bar')?.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  }
+  function renderKitsGrid() {
+    const grid = document.getElementById('kitsGrid');
+    if (!grid) return;
+    const filtered = kitFilter === 'todos' ? kitsData : kitsData.filter(k => k.subcat === kitFilter);
+    grid.innerHTML = filtered.map(p => productCardHTML(p)).join('');
+  }
+  function addKitToCart(id) { addToCart(id); toggleCart(); }
+
+  // ── WINE BAR MENU ──
+  const menuData = {
+    'taças': [
+      { name: "Malbec Reserva – Mendoza", desc: "Notas de frutas vermelhas, especiarias e toque de carvalho. Encorpado e persistente.", tags: ["Tinto", "Argentina"], price: "R$ 28", vol: "150ml" },
+      { name: "Pinot Noir – Borgonha", desc: "Elegante e delicado. Cereja, framboesa e terra úmida. Ideal para iniciantes no Borgonha.", tags: ["Tinto", "França"], price: "R$ 45", vol: "150ml" },
+      { name: "Chardonnay – São Francisco", desc: "Fresco e mineral. Notas de maçã verde, abacaxi e leve toque amanteigado.", tags: ["Branco", "Brasil"], price: "R$ 22", vol: "150ml" },
+      { name: "Sauvignon Blanc – Marlborough", desc: "Cítrico e herbáceo com acidez vibrante. Maracujá, capim-limão e grapefruit.", tags: ["Branco", "Nova Zelândia"], price: "R$ 32", vol: "150ml" },
+      { name: "Rosé Provence – Grenache", desc: "Cor salmão delicada. Framboesa, morango e mineralidade. Perfecto para o verão.", tags: ["Rosé", "França"], price: "R$ 30", vol: "150ml" },
+      { name: "Cabernet Sauvignon – Chile", desc: "Tânico e frutado. Ameixa, cassis e toque de pimentão verde.", tags: ["Tinto", "Chile"], price: "R$ 24", vol: "150ml" },
+    ],
+    'garrafas': [
+      { name: "Malbec Reserva – Mendoza", desc: "Garrafa para a mesa. Perfeito para compartilhar.", tags: ["Tinto", "Argentina"], price: "R$ 89,90", vol: "750ml" },
+      { name: "Pinot Noir Seleção – Borgonha", desc: "Rótulo premium. Ideal para ocasiões especiais.", tags: ["Tinto", "França"], price: "R$ 179,90", vol: "750ml" },
+      { name: "Prosecco DOC – Vêneto", desc: "Espumante italiano fresco e borbulhante.", tags: ["Espumante", "Itália"], price: "R$ 119,90", vol: "750ml" },
+      { name: "Sauvignon Blanc – Nova Zelândia", desc: "Fresco e aromático para peixes e frutos do mar.", tags: ["Branco", "NZ"], price: "R$ 112,90", vol: "750ml" },
+      { name: "Cabernet Sauvignon – Chile", desc: "Excelente custo-benefício para o dia a dia.", tags: ["Tinto", "Chile"], price: "R$ 59,90", vol: "750ml" },
+    ],
+    'tábuas': [
+      { name: "Tábua Clássica", desc: "Queijos nacionais, presunto cru, acompanhamentos e pão artesanal.", tags: ["Para 2"], price: "R$ 58", vol: "Porção" },
+      { name: "Tábua Premium", desc: "Queijos importados, embutidos selecionados, nozes, mel e frutas frescas.", tags: ["Para 2-3"], price: "R$ 89", vol: "Porção" },
+      { name: "Tábua Vegana", desc: "Pastinhas artesanais, oleaginosas, frutas e vegetais grelhados.", tags: ["Vegano", "Para 2"], price: "R$ 64", vol: "Porção" },
+      { name: "Bruschetta ao Vinho", desc: "Pão artesanal, tomate confit, azeite trufado e parmesão.", tags: ["Individual"], price: "R$ 28", vol: "2 un" },
+    ],
+    'espumantes': [
+      { name: "Prosecco DOC – Vêneto", desc: "Leve, fresco e borbulhante. Pear, maçã verde e notas florais.", tags: ["Espumante", "Itália"], price: "R$ 35", vol: "150ml" },
+      { name: "Espumante Brut Nacional", desc: "Serra Gaúcha com método Champenoise. Brioche, limão siciliano.", tags: ["Espumante", "Brasil"], price: "R$ 25", vol: "150ml" },
+      { name: "Cava Brut – Catalunha", desc: "Bolhas finas, acidez equilibrada. Amêndoa e maçã.", tags: ["Espumante", "Espanha"], price: "R$ 30", vol: "150ml" },
+      { name: "Rosé Espumante Nacional", desc: "Frutas vermelhas vibrantes, pêssego e toque de rosas.", tags: ["Espumante Rosé", "Brasil"], price: "R$ 28", vol: "150ml" },
+    ],
+  };
+  function setMenuTab(tab, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderMenuGrid(tab);
+  }
+  function renderMenuGrid(tab) {
+    const grid = document.getElementById('menuGrid');
+    if (!grid) return;
+    const items = menuData[tab] || menuData['taças'];
+    grid.innerHTML = items.map(item => `
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">${item.name}</div>
+          <div class="menu-item-desc">${item.desc}</div>
+          <div class="menu-item-tags">${item.tags.map(t => `<span class="menu-item-tag">${t}</span>`).join('')}</div>
+        </div>
+        <div class="menu-item-price-wrap">
+          <div class="menu-item-price">${item.price}</div>
+          <div class="menu-item-volume">${item.vol}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── EVENTS ──
+  const eventsData = [
+    { title: "Noite de Malbec Argentino", date: "15 ABR · Sáb · 19h", desc: "Degustação guiada com 5 rótulos de Mendoza e Salta. Tábua de frios inclusa. Vagas limitadas.", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=75&auto=format&fit=crop", price: "R$ 120", sub: "por pessoa · inclui degustação" },
+    { title: "Jantar Harmonizado – Francesa", date: "22 ABR · Sáb · 20h", desc: "4 tempos harmonizados com vinhos franceses. Menu especial com pratos inspirados na Borgonha.", img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=75&auto=format&fit=crop", price: "R$ 280", sub: "por casal · inclui 4 tempos" },
+    { title: "Curso de Harmonização", date: "29 ABR · Dom · 15h", desc: "Aprenda os fundamentos da harmonização com nosso sommelier. Inclui material didático e degustação prática.", img: "https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?w=600&q=75&auto=format&fit=crop", price: "R$ 95", sub: "por pessoa · 3h de curso" },
+    { title: "Espumantes & Primavera", date: "6 MAI · Sáb · 18h", desc: "Celebração com 6 espumantes de diferentes países. Ambiente decorado e música ao vivo.", img: "https://images.unsplash.com/photo-1566552881560-0be862a7c445?w=600&q=75&auto=format&fit=crop", price: "R$ 135", sub: "por pessoa · ambiente festivo" },
+    { title: "Wine & Cinema", date: "13 MAI · Qui · 20h", desc: "Uma sessão de cinema com temática vinícola seguida de degustação dos vinhos apresentados no filme.", img: "https://images.unsplash.com/photo-1474722883778-792e7990302f?w=600&q=75&auto=format&fit=crop", price: "R$ 80", sub: "por pessoa · sessão + degustação" },
+    { title: "Mercado de Vinhos Salvatori", date: "18 MAI · Dom · 11h", desc: "Feirinha com vinhos em promoção, kits exclusivos, food trucks e atividades para toda a família.", img: "https://images.unsplash.com/photo-1452195100486-9cc805987862?w=600&q=75&auto=format&fit=crop", price: "Entrada Livre", sub: "compras à parte" },
+  ];
+  function renderEventsGrid() {
+    const grid = document.getElementById('eventsGrid');
+    if (!grid) return;
+    grid.innerHTML = eventsData.map(e => `
+      <div class="event-card">
+        <img class="event-card-img" src="${e.img}" alt="${e.title}" loading="lazy"/>
+        <div class="event-card-body">
+          <div class="event-date">📅 ${e.date}</div>
+          <div class="event-title">${e.title}</div>
+          <p class="event-desc">${e.desc}</p>
+          <div class="event-footer">
+            <div class="event-price">${e.price}<small>${e.sub}</small></div>
+            <button class="btn-event" onclick="openWhatsApp()">Reservar</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  function scrollToEvents() {
+    const el = document.getElementById('eventos-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── LEARN PAGE ──
+  function setLearnFilter(topic) {
+    showToast(`📖 Filtrando por: ${topic}`);
+  }
+
+  // ── OFERTAS PAGE ──
+  function renderOfertasGrid() {
+    const grid = document.getElementById('ofertasGrid');
+    if (!grid) return;
+    const offerProducts = products.filter(p => p.oldPrice !== null || p.badge === 'Oferta');
+    grid.innerHTML = offerProducts.map(p => productCardHTML(p)).join('');
+  }
+
+  // ── COUNTDOWN ──
+  let countdownInterval = null;
+  function startCountdown() {
+    if (countdownInterval) clearInterval(countdownInterval);
+    let total = 8 * 3600 + 34 * 60 + 17;
+    function tick() {
+      if (total <= 0) { clearInterval(countdownInterval); return; }
+      total--;
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const cdH = document.getElementById('cd-h');
+      const cdM = document.getElementById('cd-m');
+      const cdS = document.getElementById('cd-s');
+      if (cdH) cdH.textContent = String(h).padStart(2,'0');
+      if (cdM) cdM.textContent = String(m).padStart(2,'0');
+      if (cdS) cdS.textContent = String(s).padStart(2,'0');
+    }
+    countdownInterval = setInterval(tick, 1000);
+  }
+
+  // ── SHARED PRODUCT CARD ──
+  function productCardHTML(p) {
+    const badgeClass = p.badge === 'Exclusivo' || p.badge === 'Premium' || p.badge === 'Novidade' ? ' green' : '';
+    return `
+      <div class="product-card" onclick="addToCartAndNotify(${p.id}, '${p.name.replace(/'/g,"\\'")}', ${p.price}, '${p.img}', '${p.type}')">
+        ${p.badge ? `<div class="product-badge${badgeClass}">${p.badge}</div>` : ''}
+        <div class="product-img-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        </div>
+        <div class="product-body">
+          <div class="product-region">${p.region}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-type">${p.type}</div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}</span>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              ${p.oldPrice ? `<div class="product-price-old">R$ ${p.oldPrice.toFixed(2).replace('.',',')}</div>` : ''}
+              <div class="product-price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+            </div>
+            <button class="btn-add-cart" onclick="event.stopPropagation();addToCartAndNotify(${p.id},'${p.name.replace(/'/g,"\\'")}',${p.price},'${p.img}','${p.type}')" title="Adicionar ao carrinho">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }
+  // Unified add to cart for all pages
+  function addToCartAndNotify(id, name, price, img, type) {
+    const existing = cart.find(i => i.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ id, name, price, img, type, region: '', cat: '', rating: 5, reviews: 0, badge: null, qty: 1 });
+    updateCartUI();
+    showToast(`🍷 ${name} adicionado!`);
+  }
 
   // INIT
   renderProducts('todos');
